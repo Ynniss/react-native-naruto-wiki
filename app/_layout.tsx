@@ -1,24 +1,49 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
-
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
+import { COLORS } from "@/constants/colors";
+import MaterialIcons from "@expo/vector-icons/MaterialIcons";
+import { Tabs } from "expo-router";
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
-
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
+    <Tabs
+      screenOptions={{
+        headerTitle: "FILMS",
+        headerStyle: {
+          backgroundColor: COLORS.background,
+        },
+        headerTitleStyle: {
+          color: "white",
+          fontWeight: "bold",
+          padding: 12,
+        },
+        tabBarStyle: {
+          backgroundColor: COLORS.background,
+          borderTopColor: COLORS.text,
+          borderTopWidth: 1,
+        },
+        tabBarActiveTintColor: COLORS.text,
+        tabBarInactiveTintColor: COLORS.inactive,
+      }}
+    >
+      <Tabs.Screen
+        name="film"
+        options={{
+          tabBarIcon: ({ color }) => <MaterialIcons name="tab" color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name="favorite"
+        options={{
+          tabBarIcon: ({ color }) => <MaterialIcons name="tab" color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name="people"
+        options={{
+          tabBarIcon: ({ color }) => (
+            <MaterialIcons name="favorite-outline" color={color} />
+          ),
+        }}
+      />
+    </Tabs>
   );
 }
